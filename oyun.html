@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Navigasyon Oyunu</title>
+</head>
+<body style="font-family:Arial; text-align:center; margin-top:50px;">
+  <h2>Mini Navigasyon Oyunu 🚀</h2>
+  <button onclick="yolVer()">Yönlendirme Al</button>
+  <p id="talimat"></p>
+
+  <!-- Ding sesi için kısa bir mp3 -->
+  <audio id="ding" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+  <script>
+    const talimatlar = [
+      "Şimdi salona git!",
+      "Koridora doğru ilerle!",
+      "Mutfağa 5 adım at!",
+      "Odanın kapısına kadar ilerle!",
+      "Geri dön ve bir tur at!",
+      "Hedefe ulaştın, aferin sana!",
+      "Koltukların etrafında dolaş!",
+      "Masaya doğru yürü!",
+      "Pencereye doğru yaklaş!",
+      "Başlangıç noktasına geri dön!"
+    ];
+
+    function yolVer() {
+      const rastgele = Math.floor(Math.random() * talimatlar.length);
+      const secilen = talimatlar[rastgele];
+      document.getElementById("talimat").innerText = secilen;
+
+      // Önce ding sesi çal
+      const ding = document.getElementById("ding");
+      ding.play();
+
+      // Ding bitince cümleyi oku
+      ding.onended = () => {
+        const ses = new SpeechSynthesisUtterance(secilen);
+        ses.lang = "tr-TR"; // gerekirse "tr" yapabilirsin
+        window.speechSynthesis.speak(ses);
+      };
+    }
+  </script>
+</body>
+</html>
